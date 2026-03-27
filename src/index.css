@@ -1,0 +1,14 @@
+@import "tailwindcss";
+
+/* 👇 THIS enables class-based dark mode */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Hide scrollbar */
+::-webkit-scrollbar {
+  display: none;
+}
+    
+/* optional smooth transitions */
+* {
+  transition: all 0.8s ease;
+}
