@@ -238,12 +238,12 @@ function App() {
                             />
 
                             {/* MAIN SLIDER */}
-                            <div className="relative w-[60vw] max-w-[420px] h-[90vh] max-h-[540px] overflow-hidden rounded-2xl mx-auto z-20">
+                            <div className="relative w-[85vw] max-w-[420px] aspect-[3/4] overflow-hidden mx-auto z-20">
 
                                 {/* TRACK */}
                                 <div
                                     onTransitionEnd={handleTransitionEnd}
-                                    className="flex"
+                                    className="flex h-full"
                                     style={{
                                         transform: `translateX(-${currentIndex * 100}%)`,
                                         transition: isTransitioning ? "transform 0.5s ease-in-out" : "none",
@@ -270,20 +270,24 @@ function App() {
                                 {/* BUTTONS */}
                                 <button
                                 onClick={prevSlide}
-                                className="absolute left-3 top-1/2 -translate-y-1/2 z-20 bg-pink-500/70 p-2 rounded-full"
+                                className="absolute left-2 sm:left-3 inset-y-0 flex items-center z-20"
                                 >
-                                <ChevronLeft className="text-white" />
+                                    <div className= "bg-pink-500/70 p-2 rounded-full">
+                                        <ChevronLeft className="text-white" />
+                                    </div>
                                 </button>
 
                                 <button
                                 onClick={nextSlide}
-                                className="absolute right-3 top-1/2 -translate-y-1/2 z-20 bg-pink-500/70 p-2 rounded-full"
+                                className="absolute right-2 sm:right-3 inset-y-0 flex items-center z-20"
                                 >
-                                <ChevronRight className="text-white" />
+                                    <div className= "bg-pink-500/70 p-2 rounded-full">
+                                        <ChevronRight className="text-white" />
+                                    </div>
                                 </button>
 
                                 {/* DOTS */}
-                                <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-2">
+                                <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-2 bg-black/30 backdrop-blur px-3 py-1 rounded-full">
                                 {images.map((_, index) => (
                                     <div
                                     key={index}
